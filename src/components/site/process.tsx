@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const stepIcons = [MessagesSquare, Map, FileText, HardHat];
 
 export function Process() {
-  const { ref, shown } = useReveal<HTMLDivElement>();
+  const { ref, shown } = useReveal<HTMLOListElement>();
 
   return (
     <section className="bg-surface py-24 md:py-32">
