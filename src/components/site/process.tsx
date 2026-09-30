@@ -1,51 +1,54 @@
+import { MessagesSquare, Map, FileText, HardHat } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { useReveal } from "@/hooks/use-reveal";
 import { processSteps } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+const stepIcons = [MessagesSquare, Map, FileText, HardHat];
+
 export function Process() {
-  const { ref, shown } = useReveal<HTMLDivElement>();
+  const { ref, shown } = useReveal<HTMLOListElement>();
 
   return (
     <section className="bg-surface py-24 md:py-32">
       <div className="section-x mx-auto max-w-7xl">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow">Ablauf</p>
-          <h2 className="mt-5 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05]">
-            So läuft Ihr Projekt ab
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow justify-center">Ablauf</p>
+          <h2 className="mt-5 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold uppercase leading-[1.05] tracking-tight">
+            So läuft Ihr <span className="text-brand">Projekt</span> ab
           </h2>
+          <span className="mx-auto mt-5 block h-1.5 w-24 bg-brand" />
         </Reveal>
 
-        <div ref={ref} className="relative mt-16">
-          {/* Linie: horizontal ab lg, sonst vertikal */}
-          <span className="absolute left-[1.35rem] top-2 h-[calc(100%-1rem)] w-px bg-border lg:left-0 lg:top-[1.35rem] lg:h-px lg:w-full" />
-          <span
-            className={cn(
-              "absolute left-[1.35rem] top-2 w-px origin-top bg-brand transition-transform duration-1500 ease-[var(--ease-out-soft)] lg:left-0 lg:top-[1.35rem] lg:h-px lg:w-full lg:origin-left",
-              shown ? "scale-y-100 lg:scale-x-100" : "scale-y-0 lg:scale-x-0",
-            )}
-            style={{ height: "calc(100% - 1rem)" }}
-          />
-
-          <ol className="grid gap-10 lg:grid-cols-4 lg:gap-8">
-            {processSteps.map((step, i) => (
+        <ol ref={ref} className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((step, i) => {
+            const Icon = stepIcons[i] ?? MessagesSquare;
+            return (
               <li
                 key={step.number}
-                style={{ transitionDelay: `${i * 140}ms` }}
+                style={{ transitionDelay: `${i * 120}ms` }}
                 className={cn(
-                  "relative pl-16 transition-all duration-700 ease-[var(--ease-out-soft)] lg:pl-0 lg:pr-6",
+                  "group relative border border-border bg-card p-8 shadow-sm transition-all duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:shadow-xl",
                   shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
                 )}
               >
-                <span className="absolute left-0 top-0 flex size-11 items-center justify-center rounded-full bg-ink font-display text-sm font-bold text-ink-foreground lg:relative lg:mb-6">
-                  {step.number}
-                </span>
-                <h3 className="font-display text-xl font-bold">{step.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                <div className="mb-6 flex items-start justify-between">
+                  <span className="font-display text-6xl font-black leading-none text-border transition-colors group-hover:text-brand/15">
+                    {step.number}
+                  </span>
+                  <span className="flex size-12 items-center justify-center bg-brand text-brand-foreground">
+                    <Icon className="size-6" strokeWidth={1.8} />
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold uppercase tracking-tight">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                <span className="absolute bottom-0 left-0 h-1 w-0 bg-brand transition-all duration-500 group-hover:w-full" />
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

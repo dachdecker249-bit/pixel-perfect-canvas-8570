@@ -183,9 +183,13 @@ export function Contact() {
                   <Checkbox
                     id="privacy"
                     checked={watch("privacy") === true}
-                    onCheckedChange={(checked) =>
-                      setValue("privacy", checked === true as never, { shouldValidate: true })
-                    }
+                    onCheckedChange={(checked) => {
+                      if (checked === true) {
+                        setValue("privacy", true, { shouldValidate: true });
+                      } else {
+                        setValue("privacy", undefined as never, { shouldValidate: true });
+                      }
+                    }}
                   />
                   <Label htmlFor="privacy" className="text-sm font-normal leading-snug">
                     Ich akzeptiere die{" "}
