@@ -8,7 +8,6 @@ import { About } from "@/components/site/about";
 import { Projects } from "@/components/site/projects";
 import { Process } from "@/components/site/process";
 import { BeforeAfter } from "@/components/site/before-after";
-import { Testimonials } from "@/components/site/testimonials";
 import { FaqSection } from "@/components/site/faq-section";
 import { CtaBand } from "@/components/site/cta-band";
 import { Contact } from "@/components/site/contact";
@@ -34,7 +33,6 @@ const structuredData = {
     addressLocality: company.zipCity,
     addressCountry: "DE",
   },
-  areaServed: company.serviceArea,
   openingHours: company.openingHours,
   slogan: company.claim,
 };
@@ -88,7 +86,6 @@ function Index() {
         <Projects />
         <Process />
         <BeforeAfter />
-        <Testimonials />
         <FaqSection />
         <CtaBand />
         <Contact />

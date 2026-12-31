@@ -1,8 +1,8 @@
 /**
  * ZENTRALE KONFIGURATION – R&P Bedachungen
  * -----------------------------------------------------------------
- * Hier werden ALLE Firmendaten, Texte, Leistungen, Projekte, FAQ und
- * Bewertungen gepflegt. Echte Daten einfach hier eintragen –
+ * Hier werden ALLE Firmendaten, Texte, Leistungen, Projekte und FAQ
+ * gepflegt. Echte Daten einfach hier eintragen –
  * die Website übernimmt sie automatisch.
  *
  * Alle Werte in [eckigen Klammern] sind Platzhalter.
@@ -13,15 +13,14 @@ export const company = {
   claimShort: "Meisterbetrieb",
   claim: "Dach. Qualität. Vertrauen.",
 
-  // --- Kontaktdaten (PLATZHALTER – bitte ersetzen) ---
-  phone: "[Telefonnummer eintragen]",
-  phoneHref: "tel:+490000000000",
-  email: "[E-Mail eintragen]",
-  emailHref: "mailto:info@example.de",
-  street: "[Straße und Hausnummer]",
-  zipCity: "[PLZ Ort]",
+  // --- Kontaktdaten ---
+  phone: "0208-20771172",
+  phoneHref: "tel:+4920820771172",
+  email: "info@rp-bedachung.de",
+  emailHref: "mailto:info@rp-bedachung.de",
+  street: "Grafenberger Allee 78-80",
+  zipCity: "40237 Düsseldorf",
   openingHours: "[Mo–Fr 07:00–17:00 Uhr]",
-  serviceArea: "[Einsatzgebiet: Umkreis ca. 50 km]",
 
   // --- Unternehmensangaben (PLATZHALTER) ---
   owner: "[Inhaber / Geschäftsführer]",
@@ -36,12 +35,27 @@ export const company = {
   },
 } as const;
 
+/** Angaben aus dem gelieferten Impressum. */
+export const legal = {
+  name: "R&P Bedachung / Vital Experten GmbH",
+  register: "HRB98866",
+  registerCourt: "Amtsgericht Düsseldorf",
+  vatId: "DE359704075",
+} as const;
+
+/** Verantwortliche Stelle aus der gelieferten Datenschutzerklärung. */
+export const privacyController = {
+  name: "Vital Experten GmbH",
+  phone: "0211 75994225",
+  email: "info@vital-experten.de",
+} as const;
+
 /**
  * Google Maps: Adresse hier ändern – die Karte folgt automatisch.
  * Optional kann ein eigener Embed-Link gesetzt werden.
  */
 export const maps = {
-  query: "[PLZ Ort, Straße]",
+  query: "Grafenberger Allee 78-80, 40237 Düsseldorf",
   get embedUrl() {
     return `https://www.google.com/maps?q=${encodeURIComponent(
       this.query,
@@ -186,16 +200,6 @@ export const faq = [
     q: "Wie kann ich einen Beratungstermin vereinbaren?",
     a: "Am einfachsten über das Kontaktformular auf dieser Seite oder telefonisch. Wir melden uns kurzfristig bei Ihnen zurück.",
   },
-] as const;
-
-/**
- * Kundenbewertungen – PLATZHALTER.
- * Keine erfundenen Bewertungen. Echte Zitate hier eintragen.
- */
-export const testimonials = [
-  { quote: "[Kundenbewertung hier einfügen]", author: "[Name, Ort]" },
-  { quote: "[Kundenbewertung hier einfügen]", author: "[Name, Ort]" },
-  { quote: "[Kundenbewertung hier einfügen]", author: "[Name, Ort]" },
 ] as const;
 
 export const projectTypes = [

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { company } from "@/config/site";
+import { company, legal } from "@/config/site";
 
 const title = "Impressum | R&P Bedachungen";
 const description = "Impressum und Anbieterkennzeichnung von R&P Bedachungen, Dachdecker-Meisterbetrieb.";
@@ -32,44 +32,45 @@ function Impressum() {
 
       <h1 className="mt-8 font-display text-4xl font-extrabold">Impressum</h1>
 
-      {/* PLATZHALTER – bitte durch rechtsverbindliche Angaben ersetzen. */}
       <div className="mt-10 space-y-8 text-[0.95rem] leading-relaxed text-foreground/85">
         <section>
-          <h2 className="font-display text-lg font-bold">Angaben gemäß § 5 DDG</h2>
+          <h2 className="font-display text-lg font-bold">Impressum gemäß § 5 DDG</h2>
           <p className="mt-3">
-            {company.name}
+            {legal.name}
             <br />
             {company.street}
             <br />
             {company.zipCity}
+            <br />
+            Deutschland
           </p>
         </section>
         <section>
-          <h2 className="font-display text-lg font-bold">Vertreten durch</h2>
-          <p className="mt-3">{company.owner}</p>
+          <h2 className="font-display text-lg font-bold">Handelsregister</h2>
+          <p className="mt-3">
+            Handelsregister: {legal.register}
+            <br />
+            Registergericht: {legal.registerCourt}
+          </p>
         </section>
         <section>
           <h2 className="font-display text-lg font-bold">Kontakt</h2>
           <p className="mt-3">
-            Telefon: {company.phone}
+            Telefon: <a href={company.phoneHref} className="text-brand underline-offset-4 hover:underline">{company.phone}</a>
             <br />
-            E-Mail: {company.email}
+            E-Mail: <a href={company.emailHref} className="text-brand underline-offset-4 hover:underline">{company.email}</a>
           </p>
         </section>
         <section>
-          <h2 className="font-display text-lg font-bold">Berufsrechtliche Angaben</h2>
+          <h2 className="font-display text-lg font-bold">Umsatzsteuer-ID</h2>
           <p className="mt-3">
-            Berufsbezeichnung: Dachdeckermeister (verliehen in Deutschland)
+            Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:
             <br />
-            Qualifikation: {company.qualification}
-            <br />
-            Zuständige Handwerkskammer: [Handwerkskammer eintragen]
-            <br />
-            Umsatzsteuer-Identifikationsnummer: [USt-IdNr. eintragen]
+            {legal.vatId}
           </p>
         </section>
         <section>
-          <h2 className="font-display text-lg font-bold">Streitschlichtung</h2>
+          <h2 className="font-display text-lg font-bold">Verbraucherstreitbeilegung/Universalschlichtungsstelle</h2>
           <p className="mt-3">
             Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor
             einer Verbraucherschlichtungsstelle teilzunehmen.

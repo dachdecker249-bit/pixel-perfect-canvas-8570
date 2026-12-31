@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Radius, Send } from "lucide-react";
+import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -30,7 +30,6 @@ const contactDetails = [
   { icon: Mail, label: "E-Mail", value: company.email, href: company.emailHref },
   { icon: MapPin, label: "Adresse", value: `${company.street}, ${company.zipCity}` },
   { icon: Clock, label: "Öffnungszeiten", value: company.openingHours },
-  { icon: Radius, label: "Einsatzgebiet", value: company.serviceArea },
 ];
 
 export function Contact() {
