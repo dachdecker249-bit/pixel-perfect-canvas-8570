@@ -11,7 +11,6 @@ import { BeforeAfter } from "@/components/site/before-after";
 import { FaqSection } from "@/components/site/faq-section";
 import { CtaBand } from "@/components/site/cta-band";
 import { Contact } from "@/components/site/contact";
-import { MapSection } from "@/components/site/map-section";
 import { Footer } from "@/components/site/footer";
 import { company, faq } from "@/config/site";
 
@@ -89,7 +88,6 @@ function Index() {
         <FaqSection />
         <CtaBand />
         <Contact />
-        <MapSection />
       </main>
       <Footer />
     </div>

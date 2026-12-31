@@ -3,10 +3,8 @@ import { company } from "@/config/site";
 
 export function About() {
   const facts = [
-    { label: "Geschäftsführer / Inhaber", value: company.owner },
+    { label: "Geschäftsführer", value: company.owner },
     { label: "Standort", value: company.location },
-    { label: "Gründungsjahr", value: company.foundedYear },
-    { label: "Qualifikation", value: company.qualification },
   ];
 
   return (
@@ -30,7 +28,6 @@ export function About() {
             wirklich sinnvoll ist. Sauber, termintreu und mit Materialien, die halten.
           </p>
 
-          {/* PLATZHALTER – echte Firmendaten in src/config/site.ts eintragen */}
           <dl className="mt-10 grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2">
             {facts.map((fact) => (
               <div key={fact.label} className="bg-card px-6 py-5">

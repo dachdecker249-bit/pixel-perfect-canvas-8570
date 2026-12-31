@@ -22,11 +22,9 @@ export const company = {
   zipCity: "40237 Düsseldorf",
   openingHours: "[Mo–Fr 07:00–17:00 Uhr]",
 
-  // --- Unternehmensangaben (PLATZHALTER) ---
-  owner: "[Inhaber / Geschäftsführer]",
-  foundedYear: "[Gründungsjahr]",
-  location: "[Standort]",
-  qualification: "[Dachdeckermeister – Meisterbrief Nr. …]",
+  // --- Unternehmensangaben ---
+  owner: "Philip Richter Peters",
+  location: "Voerde",
 
   // --- Social Media (leer lassen = wird ausgeblendet) ---
   social: {
