@@ -41,7 +41,7 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap gap-3 animate-in fade-in slide-in-from-bottom-6 duration-1000">
             <Button variant="brand" size="xl" asChild>
               <a href="#kontakt">
-                Kostenlose Anfrage <ArrowRight className="size-4" />
+                Kontakt aufnehmen <ArrowRight className="size-4" />
               </a>
             </Button>
             <Button variant="outlineLight" size="xl" asChild>

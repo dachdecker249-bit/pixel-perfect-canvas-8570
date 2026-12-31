@@ -31,7 +31,7 @@ export function CtaBand() {
         <Reveal delay={120} className="flex flex-wrap gap-3">
           <Button variant="brand" size="xl" asChild>
             <a href="#kontakt">
-              Kostenlose Anfrage stellen <ArrowRight className="size-4" />
+              Kontakt aufnehmen <ArrowRight className="size-4" />
             </a>
           </Button>
           <Button variant="outlineLight" size="xl" asChild>

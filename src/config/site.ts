@@ -18,24 +18,20 @@ export const company = {
   phoneHref: "tel:+4920820771172",
   email: "info@rp-bedachung.de",
   emailHref: "mailto:info@rp-bedachung.de",
-  street: "Grafenberger Allee 78-80",
-  zipCity: "40237 Düsseldorf",
+  street: "",
+  zipCity: "46562 Voerde",
   openingHours: "[Mo–Fr 07:00–17:00 Uhr]",
 
   // --- Unternehmensangaben ---
   owner: "Philip Richter Peters",
   location: "Voerde",
-
-  // --- Social Media (leer lassen = wird ausgeblendet) ---
-  social: {
-    instagram: "",
-    facebook: "",
-  },
 } as const;
 
-/** Angaben aus dem gelieferten Impressum. */
+/** Angaben aus dem gelieferten Impressum (rechtliche Anschrift der GmbH). */
 export const legal = {
   name: "R&P Bedachung / Vital Experten GmbH",
+  street: "Grafenberger Allee 78-80",
+  zipCity: "40237 Düsseldorf",
   register: "HRB98866",
   registerCourt: "Amtsgericht Düsseldorf",
   vatId: "DE359704075",
@@ -53,7 +49,7 @@ export const privacyController = {
  * Optional kann ein eigener Embed-Link gesetzt werden.
  */
 export const maps = {
-  query: "Grafenberger Allee 78-80, 40237 Düsseldorf",
+  query: "46562 Voerde, Deutschland",
   get embedUrl() {
     return `https://www.google.com/maps?q=${encodeURIComponent(
       this.query,
@@ -196,17 +192,6 @@ export const faq = [
   },
   {
     q: "Wie kann ich einen Beratungstermin vereinbaren?",
-    a: "Am einfachsten über das Kontaktformular auf dieser Seite oder telefonisch. Wir melden uns kurzfristig bei Ihnen zurück.",
+    a: "Am einfachsten telefonisch oder per E-Mail. Wir melden uns kurzfristig bei Ihnen zurück.",
   },
-] as const;
-
-export const projectTypes = [
-  "Dachsanierung",
-  "Dachneubau",
-  "Dachreparatur",
-  "Flachdach",
-  "Steildach",
-  "Dachfenster",
-  "Dämmung",
-  "Sonstiges",
 ] as const;

@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/site/logo";
 import { company, navigation } from "@/config/site";
@@ -13,26 +13,6 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-foreground/60">
               {company.claim} – zuverlässiges Dachdeckerhandwerk aus Meisterhand.
             </p>
-            <div className="mt-6 flex gap-3">
-              {company.social.instagram ? (
-                <a
-                  href={company.social.instagram}
-                  aria-label="Instagram"
-                  className="flex size-10 items-center justify-center rounded-sm border border-ink-foreground/20 transition-colors hover:border-brand hover:bg-brand"
-                >
-                  <Instagram className="size-4" />
-                </a>
-              ) : null}
-              {company.social.facebook ? (
-                <a
-                  href={company.social.facebook}
-                  aria-label="Facebook"
-                  className="flex size-10 items-center justify-center rounded-sm border border-ink-foreground/20 transition-colors hover:border-brand hover:bg-brand"
-                >
-                  <Facebook className="size-4" />
-                </a>
-              ) : null}
-            </div>
           </div>
 
           <nav aria-label="Footer-Navigation">
@@ -74,14 +54,6 @@ export function Footer() {
                   Datenschutz
                 </Link>
               </li>
-              <li>
-                <button
-                  type="button"
-                  className="text-sm text-ink-foreground/75 transition-colors hover:text-brand"
-                >
-                  Cookie-Einstellungen
-                </button>
-              </li>
             </ul>
           </nav>
 
@@ -105,8 +77,12 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span>
-                  {company.street}
-                  <br />
+                  {company.street ? (
+                    <>
+                      {company.street}
+                      <br />
+                    </>
+                  ) : null}
                   {company.zipCity}
                 </span>
               </li>

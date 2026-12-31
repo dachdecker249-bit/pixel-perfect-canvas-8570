@@ -2,45 +2,41 @@ import { useCallback, useEffect, useState } from "react";
 import { Plus, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
-import sanierung from "@/assets/nachher-dach.jpg";
-import steildach from "@/assets/projekt-steildach.jpg";
-import flachdach from "@/assets/projekt-flachdach.jpg";
-import dachfenster from "@/assets/projekt-dachfenster.jpg";
-import neubau from "@/assets/projekt-neubau.jpg";
+import sanierung from "@/assets/nachher-sanierung.jpeg";
+import steildach from "@/assets/steildach-schiefer.jpeg";
+import flachdach from "@/assets/flachdach-nachher.jpeg";
+import kamin from "@/assets/kamin.jpeg";
+import flachdachAufbau from "@/assets/flachdach-vorher.jpeg";
 
-/**
- * PLATZHALTERBILDER – bitte später durch echte Projektfotos ersetzen.
- * Einfach `image` austauschen und Titel/Text anpassen.
- */
 const projects = [
   {
     image: sanierung,
     title: "Dachsanierung",
-    text: "Komplette Neueindeckung eines Einfamilienhauses inklusive neuer Entwässerung.",
+    text: "Komplette Neueindeckung eines Einfamilienhauses inklusive sauberer Details und Abschlussarbeiten.",
     span: "lg:col-span-2 lg:row-span-2",
   },
   {
     image: steildach,
     title: "Steildach",
-    text: "Eindeckung mit anthrazitfarbenen Ziegeln und sauberen Ortgangdetails.",
+    text: "Eindeckung mit anthrazitfarbenen Ziegeln und Schieferverkleidung am Giebel.",
     span: "",
   },
   {
     image: flachdach,
     title: "Flachdach",
-    text: "Dauerhaft dichte Abdichtung mit Attikaanschluss und Kiesstreifen.",
+    text: "Neue Abdichtung mit Bitumenbahn, Wandanschluss und sauberer Randausbildung.",
     span: "",
   },
   {
-    image: dachfenster,
-    title: "Dachfenster",
-    text: "Nachträglicher Einbau mit fachgerechten Eindeckrahmen und Anschlüssen.",
+    image: kamin,
+    title: "Schornstein",
+    text: "Schieferverkleidung mit Metallabschluss und fachgerechter Dachdurchdringung.",
     span: "",
   },
   {
-    image: neubau,
-    title: "Neubau",
-    text: "Dachkonstruktion, Unterdeckbahn und Lattung für einen Neubau.",
+    image: flachdachAufbau,
+    title: "Flachdach-Aufbau",
+    text: "Holzplattform und Unterkonstruktion für die neue Flachdachabdichtung.",
     span: "",
   },
 ] as const;

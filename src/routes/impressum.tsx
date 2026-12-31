@@ -38,9 +38,9 @@ function Impressum() {
           <p className="mt-3">
             {legal.name}
             <br />
-            {company.street}
+            {legal.street}
             <br />
-            {company.zipCity}
+            {legal.zipCity}
             <br />
             Deutschland
           </p>

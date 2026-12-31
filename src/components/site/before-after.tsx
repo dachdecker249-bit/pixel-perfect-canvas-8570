@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
-import vorher from "@/assets/vorher-dach.jpg";
-import nachher from "@/assets/nachher-dach.jpg";
+import vorher from "@/assets/vorher-sanierung.jpeg";
+import nachher from "@/assets/nachher-sanierung.jpeg";
 
 export function BeforeAfter() {
   const [value, setValue] = useState(50);
@@ -56,10 +56,9 @@ export function BeforeAfter() {
             }}
             className="relative aspect-16/10 w-full touch-none select-none overflow-hidden rounded-sm shadow-[var(--shadow-card-hover)]"
           >
-            {/* PLATZHALTERBILDER – durch echte Vorher-/Nachher-Fotos ersetzen */}
             <img
               src={nachher}
-              alt="Dach nach der Sanierung"
+              alt="Einfamilienhaus nach der Dachsanierung"
               loading="lazy"
               className="absolute inset-0 size-full object-cover"
             />
@@ -69,7 +68,7 @@ export function BeforeAfter() {
             >
               <img
                 src={vorher}
-                alt="Dach vor der Sanierung"
+                alt="Einfamilienhaus vor der Dachsanierung mit Gerüst"
                 loading="lazy"
                 className="absolute inset-0 h-full object-cover"
                 style={{ width: containerRef.current?.offsetWidth ?? "100%" }}

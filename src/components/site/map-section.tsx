@@ -11,7 +11,7 @@ export function MapSection() {
             Unser Standort
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            {company.street}, {company.zipCity}
+            {[company.street, company.zipCity].filter(Boolean).join(", ")}
           </p>
         </Reveal>
 

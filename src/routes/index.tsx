@@ -16,7 +16,7 @@ import { company, faq } from "@/config/site";
 
 const title = "R&P Bedachungen – Dachdecker Meisterbetrieb | Dach. Qualität. Vertrauen.";
 const description =
-  "R&P Bedachungen: Dachdecker-Meisterbetrieb für Dachneubau, Dachsanierung, Flachdach, Steildach, Dachfenster und Dämmung. Jetzt kostenlose Anfrage stellen.";
+  "R&P Bedachungen: Dachdecker-Meisterbetrieb aus Voerde für Dachneubau, Dachsanierung, Flachdach, Steildach, Dachfenster und Dämmung.";
 
 /** Schema.org – LocalBusiness / RoofingContractor (Local SEO vorbereitet) */
 const structuredData = {
@@ -28,8 +28,9 @@ const structuredData = {
   email: company.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: company.street,
-    addressLocality: company.zipCity,
+    ...(company.street ? { streetAddress: company.street } : {}),
+    addressLocality: company.location,
+    postalCode: "46562",
     addressCountry: "DE",
   },
   openingHours: company.openingHours,

@@ -61,7 +61,7 @@ export function Header() {
             {company.phone}
           </a>
           <Button variant="brand" size="lg" asChild>
-            <a href="#kontakt">Kostenlose Anfrage</a>
+            <a href="#kontakt">Kontakt</a>
           </Button>
         </div>
 
@@ -103,7 +103,7 @@ export function Header() {
           </ul>
           <Button variant="brand" size="xl" className="mt-5 w-full" asChild>
             <a href="#kontakt" onClick={() => setOpen(false)}>
-              Anfrage stellen
+              Kontakt aufnehmen
             </a>
           </Button>
           <a
